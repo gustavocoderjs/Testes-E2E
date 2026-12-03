@@ -1,0 +1,32 @@
+{
+  "name": "testes-e2e-cypress",
+  "version": "1.0.0",
+  "description": "Projeto de QA: testes unitários (TDD), de API, integração e E2E com Cypress em um Mini ERP.",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --no-warnings src/server.js",
+    "start:test": "node --no-warnings src/server.js --test",
+    "test:unit": "node --no-warnings --test \"tests/unit/*.test.js\"",
+    "cy:open": "cypress open",
+    "cy:run": "cypress run",
+    "test:e2e": "node scripts/e2e.js",
+    "test": "npm run test:unit && npm run test:e2e",
+    "cy:install": "cypress install"
+  },
+  "keywords": [
+    "qa",
+    "cypress",
+    "e2e",
+    "api-testing",
+    "tdd",
+    "bdd"
+  ],
+  "author": "Gustavo Cordeiro de Souza",
+  "license": "MIT",
+  "devDependencies": {
+    "cypress": "^14.0.0"
+  }
+}
