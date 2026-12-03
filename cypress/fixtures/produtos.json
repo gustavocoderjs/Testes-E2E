@@ -1,0 +1,13 @@
+{
+  "novo": {
+    "nome": "Headset Gamer",
+    "sku": "HED-001",
+    "preco": 199.9,
+    "estoque": 5
+  },
+  "massaInicial": {
+    "teclado": { "id": 1, "nome": "Teclado Mecânico", "sku": "TEC-001", "preco": 250, "estoque": 10 },
+    "mouse": { "id": 2, "nome": "Mouse sem fio", "sku": "MOU-001", "preco": 89.9, "estoque": 25 },
+    "monitor": { "id": 3, "nome": "Monitor 24 pol", "sku": "MON-001", "preco": 899, "estoque": 3 }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "admin": {
+    "nome": "Admin QA",
+    "email": "admin@minierp.com",
+    "senha": "Senha@123"
+  },
+  "senhaErrada": {
+    "email": "admin@minierp.com",
+    "senha": "senha-errada"
+  }
+}
