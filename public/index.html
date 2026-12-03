@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini ERP | Login</title>
+  <link rel="stylesheet" href="/app.css" />
+</head>
+<body>
+  <main class="cartao cartao-login">
+    <h1>Mini ERP</h1>
+    <p class="subtitulo">Acesse para gerenciar produtos e pedidos</p>
+
+    <form id="form-login" data-cy="form-login" novalidate>
+      <label for="email">E-mail</label>
+      <input id="email" name="email" type="email" autocomplete="username" data-cy="input-email" />
+
+      <label for="senha">Senha</label>
+      <input id="senha" name="senha" type="password" autocomplete="current-password" data-cy="input-senha" />
+
+      <button type="submit" data-cy="botao-entrar">Entrar</button>
+    </form>
+
+    <p id="mensagem-login" class="mensagem erro" role="alert" data-cy="mensagem-login" hidden></p>
+  </main>
+  <script src="/login.js"></script>
+</body>
+</html>

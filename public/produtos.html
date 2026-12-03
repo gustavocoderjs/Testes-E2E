@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini ERP | Produtos</title>
+  <link rel="stylesheet" href="/app.css" />
+</head>
+<body>
+  <header class="topo">
+    <strong>Mini ERP</strong>
+    <span>Olá, <span data-cy="nome-usuario" id="nome-usuario"></span></span>
+    <button type="button" class="secundario" id="botao-sair" data-cy="botao-sair">Sair</button>
+  </header>
+
+  <main class="layout">
+    <section class="cartao" aria-labelledby="titulo-cadastro">
+      <h2 id="titulo-cadastro">Novo produto</h2>
+      <form id="form-produto" data-cy="form-produto" novalidate>
+        <label for="nome">Nome</label>
+        <input id="nome" name="nome" data-cy="input-nome" />
+
+        <label for="sku">SKU (ex.: ABC-123)</label>
+        <input id="sku" name="sku" data-cy="input-sku" />
+
+        <div class="linha">
+          <div>
+            <label for="preco">Preço (R$)</label>
+            <input id="preco" name="preco" type="number" step="0.01" data-cy="input-preco" />
+          </div>
+          <div>
+            <label for="estoque">Estoque</label>
+            <input id="estoque" name="estoque" type="number" step="1" data-cy="input-estoque" />
+          </div>
+        </div>
+
+        <button type="submit" data-cy="botao-salvar">Salvar produto</button>
+      </form>
+      <div id="mensagem-produto" class="mensagem" role="alert" data-cy="mensagem-produto" hidden></div>
+    </section>
+
+    <section class="cartao" aria-labelledby="titulo-lista">
+      <h2 id="titulo-lista">Produtos</h2>
+      <label for="busca">Buscar por nome ou SKU</label>
+      <input id="busca" type="search" data-cy="input-busca" />
+
+      <p id="carregando" data-cy="carregando" hidden>Carregando produtos...</p>
+      <p id="erro-lista" class="mensagem erro" role="alert" data-cy="erro-lista" hidden></p>
+      <p id="lista-vazia" data-cy="lista-vazia" hidden>Nenhum produto encontrado.</p>
+
+      <div class="tabela-rolavel">
+      <table data-cy="tabela-produtos">
+        <thead>
+          <tr><th>Nome</th><th>SKU</th><th>Preço</th><th>Estoque</th><th><span class="sr-only">Ações</span></th></tr>
+        </thead>
+        <tbody id="corpo-tabela"></tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="cartao" aria-labelledby="titulo-pedido">
+      <h2 id="titulo-pedido">Novo pedido</h2>
+      <form id="form-pedido" data-cy="form-pedido" novalidate>
+        <div class="linha">
+          <div>
+            <label for="produto-pedido">Produto</label>
+            <select id="produto-pedido" data-cy="select-produto"></select>
+          </div>
+          <div>
+            <label for="quantidade">Quantidade</label>
+            <input id="quantidade" type="number" min="1" step="1" value="1" data-cy="input-quantidade" />
+          </div>
+        </div>
+        <button type="submit" data-cy="botao-finalizar-pedido">Finalizar pedido</button>
+      </form>
+      <div id="mensagem-pedido" class="mensagem" role="alert" data-cy="mensagem-pedido" hidden></div>
+      <dl id="resumo-pedido" class="resumo" data-cy="resumo-pedido" hidden>
+        <dt>Pedido</dt><dd id="pedido-id" data-cy="pedido-id"></dd>
+        <dt>Subtotal</dt><dd id="pedido-subtotal" data-cy="pedido-subtotal"></dd>
+        <dt>Desconto</dt><dd id="pedido-desconto" data-cy="pedido-desconto"></dd>
+        <dt>Total</dt><dd id="pedido-total" data-cy="pedido-total"></dd>
+      </dl>
+    </section>
+  </main>
+  <script src="/produtos.js"></script>
+</body>
+</html>
