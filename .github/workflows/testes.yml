@@ -1,0 +1,38 @@
+name: Testes automatizados
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Instalar dependências
+        run: npm install
+
+      - name: Testes unitários (TDD)
+        run: npm run test:unit
+
+      - name: Testes de API, integração e E2E (Cypress)
+        uses: cypress-io/github-action@v6
+        with:
+          install: false
+          start: npm run start:test
+          wait-on: 'http://localhost:3000/health'
+
+      - name: Guardar prints das falhas
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cypress-screenshots
+          path: cypress/screenshots
